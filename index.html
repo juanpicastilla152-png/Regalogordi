@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="icon" href="icono.png">
+<title>Regalito pa mi gordi</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background-image:url("IMG-20260112-WA0098.jpg");
+    background-size:cover;
+    background-position:center;
+}
+
+/* Tarjeta central estilo móvil */
+.contenedor{
+    width:90%;
+    max-width:400px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(8px);
+    border-radius:25px;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* Fotos en columna */
+.galeria{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.galeria img{
+    width:100%;
+    border-radius:15px;
+}
+
+/* Contador */
+#contador{
+    font-size:40px;
+    font-weight:bold;
+    color:black;
+    text-shadow:0 0 10px white;
+    margin:15px 0;
+}
+
+/* Frase */
+#frase{
+    font-size:18px;
+    color:white;
+    text-shadow:0 0 8px black;
+    margin-bottom:20px;
+}
+
+/* Regalo */
+#regalo{
+    width:90px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <div class="galeria">
+        <img src="IMG-20260112-WA0096.jpg">
+        <img src="IMG-20251227-WA0029.jpg">
+        <img src="IMG-20251230-WA0104.jpg">
+        <img src="IMG-20251230-WA0130.jpg">
+    </div>
+
+    <div id="contador"></div>
+
+    <div id="frase">
+        ¡¡No estaremos juntos en San Valentín pero sí en Córdoba,
+        tocará esperar… Te Amoo! 💕
+    </div>
+
+    <img src="1f381.png" id="regalo">
+
+</div>
+
+<script>
+// Fecha objetivo: 20 febrero 2026 a las 17:00
+let fechaFinal = new Date(2026, 1, 20, 17, 0, 0);
+
+let cuenta = setInterval(function(){
+    let ahora = new Date().getTime();
+    let distancia = fechaFinal - ahora;
+
+    if(distancia <= 0){
+        clearInterval(cuenta);
+        document.getElementById("contador").innerHTML = "¡Ha llegado el momento! 💖";
+        return;
+    }
+
+    let dias = Math.floor(distancia / (1000*60*60*24));
+    let horas = Math.floor((distancia % (1000*60*60*24)) / (1000*60*60));
+    let minutos = Math.floor((distancia % (1000*60*60)) / (1000*60));
+    let segundos = Math.floor((distancia % (1000*60)) / 1000);
+
+    document.getElementById("contador").innerHTML =
+        dias+"d "+horas+"h "+minutos+"m "+segundos+"s";
+},1000);
+</script>
+
+</body>
+</html>
